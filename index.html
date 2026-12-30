@@ -19,14 +19,15 @@
   #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .5s;cursor:grab}
   #c.on{opacity:1}
   .stage .brand{position:absolute;left:18px;top:16px}
-  /* 小熊耳朵＋小店圖示的逛店按鈕 */
-  .stage .go3d{position:absolute;right:20px;top:42px;isolation:isolate;display:flex;align-items:center;gap:9px;padding:9px 20px 9px 12px;border-radius:999px;background:var(--btn);border:4px solid transparent;color:#fff;font-weight:900;font-size:19px;line-height:1.3;letter-spacing:.5px;text-decoration:none;white-space:nowrap;box-shadow:0 12px 24px -8px rgba(122,40,50,.65);transform-origin:50% 100%;animation:peek 4.5s ease-in-out 1.5s infinite;transition:background .2s}
-  .go3d::before,.go3d::after{content:"";position:absolute;z-index:-2;top:-27px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 54%,#fbdcdc 0 8px,var(--hot) 9px);border:4px solid #fff}
-  .go3d::before{left:22px}.go3d::after{right:22px}
-  .go3d i{position:absolute;inset:-4px;z-index:-1;border-radius:999px;background:inherit;border:4px solid #fff}
-  .go3d svg{width:38px;height:38px;flex:none}
-  .go3d:hover{background:#b23f4f;animation-play-state:paused}
-  @keyframes peek{0%,78%,100%{transform:none}82%{transform:rotate(-3deg) translateY(-3px)}87%{transform:rotate(3deg) translateY(-3px)}92%{transform:rotate(-2deg)}96%{transform:rotate(1deg)}}
+  /* 小熊頭逛店按鈕：有厚度、箭頭，按下會凹下去 */
+  .stage .go3d{position:absolute;right:20px;top:28px;display:flex;align-items:center;gap:10px;padding:7px 12px 7px 78px;border-radius:999px;background:var(--btn);border:4px solid #fff;color:#fff;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 6px 0 #8f2f3d,0 16px 24px -6px rgba(90,30,40,.55);transition:transform .12s,box-shadow .12s,background .2s}
+  .go3d .bear{position:absolute;left:4px;bottom:-1px;width:70px;height:66px}
+  .go3d span{display:block;font-weight:900;font-size:19px;line-height:1.25}
+  .go3d small{display:block;font-size:13px;font-weight:700;line-height:1.3}
+  .go3d .arr{width:30px;height:30px;flex:none;animation:nudge 1.6s ease-in-out infinite}
+  .go3d:hover{background:#b8414f;transform:translateY(2px);box-shadow:0 4px 0 #8f2f3d,0 12px 20px -6px rgba(90,30,40,.55)}
+  .go3d:active{transform:translateY(6px);box-shadow:0 0 0 #8f2f3d,0 6px 12px -4px rgba(90,30,40,.55)}
+  @keyframes nudge{0%,55%,100%{transform:none}75%{transform:translateX(4px)}}
   .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(255,255,255,.88);color:var(--brown);font-size:14px;font-weight:700;padding:7px 16px;border-radius:999px;white-space:nowrap}
   .panel{background:var(--cream);padding:30px 32px 40px;box-shadow:-20px 0 50px -30px rgba(122,74,54,.5);position:relative}
   h1{font-family:var(--serif);font-weight:900;font-size:30px;letter-spacing:1px;color:var(--brown);line-height:1.35}
@@ -70,8 +71,8 @@
   @media (max-width:860px){
     .shop{display:block}.stage{position:relative;height:min(50vh,440px);min-height:310px}
     .panel{padding:24px 20px calc(110px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;margin-top:-24px}
-    .stage .brand{left:14px;top:12px}.stage .brand img{width:46px;height:46px}.stage .brand b{font-size:18px;background:rgba(255,255,255,.9);padding:2px 12px;border-radius:999px}.stage .brand{gap:8px}.stage .brand small{display:none}
-    .stage .go3d{right:12px;top:32px;font-size:16px;padding:6px 14px 6px 9px;gap:7px;border-width:3px}.go3d i{inset:-3px;border-width:3px}.go3d svg{width:31px;height:31px}.go3d::before,.go3d::after{width:29px;height:29px;top:-23px;border-width:3px}.go3d::before{left:18px}.go3d::after{right:18px}.hint{bottom:34px;font-size:13px;padding:5px 13px}
+    .stage .brand{left:14px;top:12px}.stage .brand img{width:46px;height:46px}.stage .brand b{font-size:16px;letter-spacing:1px;background:rgba(255,255,255,.9);padding:2px 9px;border-radius:999px}.stage .brand{gap:7px}.stage .brand small{display:none}
+    .stage .go3d{right:10px;top:22px;padding:5px 7px 5px 54px;gap:5px;border-width:3px}.go3d .bear{width:51px;height:48px;left:2px}.go3d span{font-size:15px}.go3d small{font-size:12px}.go3d .arr{width:23px;height:23px}.hint{bottom:34px;font-size:13px;padding:5px 13px}
     h1{font-size:25px}
     .bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:999px;padding:7px 7px 7px 22px;box-shadow:0 14px 34px -12px rgba(74,47,36,.6);font-weight:700;transition:.25s}
     .bar.off{transform:translateY(150%);visibility:hidden}
@@ -79,7 +80,7 @@
     .bar .main-btn{width:auto;font-size:16px;padding:11px 22px;box-shadow:none}
     #up{bottom:calc(16px + env(safe-area-inset-bottom))}.bar:not(.off)~#up{bottom:calc(84px + env(safe-area-inset-bottom))}
   }
-  @media (max-width:385px){.stage .brand b{display:none}}
+  @media (max-width:389px){.stage .brand b{display:none}}
   @media (max-width:360px){.item{grid-template-columns:72px 1fr;gap:12px}.item img{width:72px;height:72px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -90,7 +91,7 @@
   <section class="stage" aria-label="3D 甜點櫃台">
     <canvas id="c" aria-hidden="true"></canvas>
     <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><b>Q寶 Sweet</b><small>手作甜點・線上預約</small></span></a>
-    <a class="go3d" href="https://alicebibo.github.io/qbao-sweet-3d/" target="_blank" rel="noopener"><i></i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v20a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#FDF6EC"/><path d="M27 43V31a5 5 0 0 1 10 0v12z" fill="#7A4A36"/><path d="M17.500 36c-4-2.700-6.500-5-5.300-8 1-2.200 4-2.200 5.300.300 1.300-2.500 4.300-2.500 5.300-.300 1.200 3-1.300 5.300-5.300 8z" fill="#EE9098"/><path d="M8 6h32l5 13H3z" fill="#fff"/><path d="M8 6h6.400l-2.400 13H3zM20.800 6h6.400l1 13h-8.400zM33.600 6H40l5 13h-9z" fill="#F4A6AC"/><path d="M3 19h9a4.500 4.500 0 0 1-9 0zM19.800 19h8.400a4.200 4.200 0 0 1-8.400 0zM36 19h9a4.500 4.500 0 0 1-9 0z" fill="#F4A6AC"/><path d="M12 19h7.800a3.900 3.900 0 0 1-7.800 0zM28.200 19H36a3.900 3.900 0 0 1-7.800 0z" fill="#fff"/></svg>逛 3D 甜點店</a>
+    <a class="go3d" href="https://alicebibo.github.io/qbao-sweet-3d/" target="_blank" rel="noopener"><svg class="bear" viewBox="0 0 70 66" aria-hidden="true"><g stroke="#fff" stroke-width="7"><circle cx="14" cy="15" r="10"/><circle cx="56" cy="15" r="10"/><ellipse cx="35" cy="37" rx="29" ry="25"/></g><circle cx="14" cy="15" r="10" fill="#F2A9B2"/><circle cx="56" cy="15" r="10" fill="#F2A9B2"/><circle cx="14.500" cy="15.500" r="5" fill="#FBE3E2"/><circle cx="55.500" cy="15.500" r="5" fill="#FBE3E2"/><ellipse cx="35" cy="37" rx="29" ry="25" fill="#F2A9B2"/><circle cx="13.500" cy="43" r="4.500" fill="#EE7F8B"/><circle cx="56.500" cy="43" r="4.500" fill="#EE7F8B"/><ellipse cx="35" cy="46" rx="13" ry="10" fill="#FFF3EE"/><circle cx="22" cy="34" r="4" fill="#3A211A"/><circle cx="48" cy="34" r="4" fill="#3A211A"/><circle cx="23.300" cy="32.700" r="1.300" fill="#fff"/><circle cx="49.300" cy="32.700" r="1.300" fill="#fff"/><ellipse cx="35" cy="42" rx="4.800" ry="3.400" fill="#3A211A"/><path d="M35 45v3M30 48.500q2.500 3 5 0q2.500 3 5 0" fill="none" stroke="#3A211A" stroke-width="1.800" stroke-linecap="round"/></svg><span><small>點我進店</small>逛 3D 甜點店</span><svg class="arr" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#fff"/><path d="M12 8.500l7 6.500-7 6.500" fill="none" stroke="#C9505F" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="hint" id="hint" hidden>點甜點，放進禮盒</div>
   </section>
   <main class="panel" id="panel">
