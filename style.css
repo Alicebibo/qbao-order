@@ -1,0 +1,31 @@
+/* 訂購頁與後台共用的粉紅甜點店樣式 */
+:root{--pink:#F6D6D1;--cream:#FDF6EC;--brown:#7A4A36;--hot:#EE9098;--btn:#C9505F;--ink:#4a2f24;--soft:#8a6256;--bg:#fbe9e4;--line:#efd3cb;--board:#2b1711;--gold:#e0b060;
+  --serif:"Noto Serif TC","PMingLiU",serif;--price:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--brown);text-decoration:none}
+.brand img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 8px 18px -6px rgba(122,74,54,.5)}
+.brand b{display:block;font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:2px;line-height:1.35}
+.brand small{display:block;font-size:13px;letter-spacing:1px;color:var(--soft)}
+.pill{background:rgba(255,255,255,.92);color:var(--brown);font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;box-shadow:0 8px 24px -10px rgba(122,74,54,.45);text-decoration:none;white-space:nowrap}
+.pill:hover{background:var(--hot);color:#fff}
+.main-btn{display:block;width:100%;background:var(--btn);color:#fff;font-weight:900;font-size:18px;letter-spacing:1px;padding:14px 20px;border-radius:999px;text-align:center;text-decoration:none;box-shadow:0 12px 24px -12px rgba(201,80,95,.8)}
+.main-btn:hover{background:#b54250}
+.main-btn:disabled{background:#cdb3ac;box-shadow:none;cursor:not-allowed}
+label.f{display:block;font-weight:700;color:var(--brown);font-size:15px}
+label.f small{font-weight:500;color:var(--soft);margin-left:4px}
+.in{display:block;width:100%;margin-top:5px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 13px;font-size:16px;font-weight:500;color:var(--ink);min-height:48px}
+.in:focus{border-color:var(--btn);outline:0;box-shadow:0 0 0 3px rgba(238,144,152,.3)}
+.in[aria-invalid=true]{border-color:#c0392b;background:#fff6f4}
+.err{color:#b3261e;font-size:14px;font-weight:700}
+.demo{background:var(--brown);color:#fff;font-size:14px;text-align:center;padding:7px 14px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#up{position:fixed;right:16px;bottom:20px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--brown);font-size:20px;font-weight:900;box-shadow:0 8px 24px -8px rgba(122,74,54,.6);opacity:0;visibility:hidden;transition:.2s;z-index:20}
+#up.on{opacity:1;visibility:visible}#up:hover{background:var(--hot);color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

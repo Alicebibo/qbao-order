@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Q寶 Sweet 訂單後台</title>
+<meta name="theme-color" content="#F6D6D1">
+<link rel="icon" type="image/png" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .awning{height:46px;background:repeating-linear-gradient(90deg,#EE9098 0 40px,#fff 40px 80px);-webkit-mask:radial-gradient(circle 20px at 20px 26px,#000 98%,transparent) 0 0/40px 100%,linear-gradient(#000 0 0) 0 0/100% 26px no-repeat;mask:radial-gradient(circle 20px at 20px 26px,#000 98%,transparent) 0 0/40px 100%,linear-gradient(#000 0 0) 0 0/100% 26px no-repeat;filter:drop-shadow(0 6px 8px rgba(122,74,54,.2))}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 24px 90px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .login{max-width:380px;margin:7vh auto 0;background:var(--cream);border-radius:28px;padding:32px 28px;text-align:center;box-shadow:0 30px 60px -30px rgba(74,47,36,.5)}
+  .login>img{width:104px;border-radius:50%;box-shadow:0 0 0 5px #fff,0 10px 22px -8px rgba(122,74,54,.5)}
+  .login h1,h2{font-family:var(--serif);font-weight:900;color:var(--brown)}
+  .login h1{font-size:25px;margin:16px 0 14px}.login label{text-align:left}.login .main-btn{margin-top:16px}
+  .login .rem{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--brown);min-height:32px}.rem input{width:20px;height:20px;accent-color:var(--btn)}
+  .board{background:var(--board);border:12px solid #c58248;border-radius:26px;color:#f3ddd2;padding:20px 26px 22px;box-shadow:0 22px 40px -24px rgba(74,47,36,.7)}
+  .board header{border-bottom:3px dashed #7d5140;padding-bottom:14px;margin-bottom:16px}
+  .board h2{color:#f3cfc3;font-size:27px;letter-spacing:2px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tabs button{font-weight:700;font-size:15px;padding:8px 15px;border-radius:999px;background:#fff;color:var(--brown);box-shadow:inset 0 0 0 2px var(--line);min-height:40px}
+  .tabs button:hover{background:var(--pink)}.tabs button[aria-pressed=true]{background:var(--btn);color:#fff;box-shadow:none}
+  .board .tabs button{background:#4a2c22;color:#f3ddd2;box-shadow:none}.board .tabs button:hover{background:#6a4133}.board .tabs button[aria-pressed=true]{background:var(--hot);color:var(--board)}
+  .make{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .make>div{display:flex;align-items:center;gap:14px}
+  .make img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:4px solid #f3ddd2}
+  .make span{font-weight:700;font-size:16px}
+  .make b{display:block;font-family:var(--price);font-style:italic;font-size:46px;line-height:1.05;color:var(--gold);font-variant-numeric:lining-nums}
+  .make small{font-family:"Noto Sans TC",sans-serif;font-style:normal;font-size:15px;color:#f3ddd2;margin-left:5px}
+  .scroll{overflow-x:auto;margin-top:18px}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 12px;text-align:right;border-top:1px solid #5b392d;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+  th{color:#d9b5a6;font-size:14px;border-top:0}tfoot td{font-weight:900;color:var(--gold);border-top:2px dashed #7d5140}
+  td button{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:4px 0}td button:hover{color:var(--gold)}
+  .facts{display:flex;flex-wrap:wrap;gap:8px 34px;margin:22px 4px 0;color:var(--soft);font-size:15px}
+  .facts b{font-size:19px;color:var(--brown);margin-left:6px}
+  .ohead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:34px 0 12px}.ohead h2{font-size:24px}
+  .ohead .in{width:260px;margin:0;border-radius:999px;padding-left:18px}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:16px;align-items:start}
+  .o{background:var(--cream);border-radius:22px;padding:18px 20px;box-shadow:0 14px 30px -22px rgba(74,47,36,.7)}
+  .o.fin{opacity:.78}
+  .o .h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .o h3{font-size:19px;font-weight:900;color:var(--brown);overflow-wrap:anywhere}.o .id{font-size:13px;color:var(--soft)}
+  .o .when{text-align:right;font-weight:900;color:var(--brown);white-space:nowrap}.o .when small{display:block;font-weight:500;color:var(--soft)}
+  .o ul{list-style:none;margin:12px 0;padding:10px 0;border:solid var(--line);border-width:1px 0}
+  .o li{display:flex;justify-content:space-between}.o li b{font-size:17px}
+  .o .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px;align-items:baseline}
+  .o .tot b{font-family:var(--price);font-style:italic;font-size:24px;color:var(--btn);font-variant-numeric:lining-nums}
+  .o p{font-size:15px;overflow-wrap:anywhere;white-space:pre-line}.o a{color:#a33a49;font-weight:700}
+  .o .warn{color:#b3261e;font-weight:700}
+  .o .ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .o select,.o .pay{min-height:46px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;padding:0 12px;width:100%}
+  .o select[data-s=新訂單]{background:#fde1e3;border-color:var(--hot)}.o select[data-s=製作中]{background:#fdebc8;border-color:#e0b060}.o select[data-s=待取貨]{background:#dcefe2;border-color:#86bb9b}.o select[data-s=已取消],.o select[data-s=已完成]{background:#eee5e0}
+  .o .pay[aria-pressed=true]{background:#2f7a52;border-color:#2f7a52;color:#fff}.o .pay:hover{border-color:var(--btn)}
+  .empty{text-align:center;padding:46px 20px;color:var(--soft);background:var(--cream);border-radius:22px;margin-top:16px}.empty .pill{margin-top:14px}
+  @media (max-width:640px){.wrap{padding:14px 14px 90px}.board{border-width:8px;padding:16px 14px}.board h2{font-size:23px}.make{grid-template-columns:repeat(3,1fr);gap:8px}.make>div{flex-direction:column;text-align:center;gap:6px}.make img{width:60px;height:60px}.make span{font-size:14px}.make b{font-size:36px}.make small{font-size:13px}
+    th,td{padding:8px 5px;font-size:14px}th{white-space:normal;line-height:1.35;font-size:13px;vertical-align:bottom}.ohead .in{width:100%}.list{grid-template-columns:1fr}.pill{font-size:14px;padding:8px 13px}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>預覽模式：這裡只看得到這台電腦的測試訂單</div>
+<div class="awning" aria-hidden="true"></div>
+<form class="login" id="login" hidden>
+  <img src="assets/logo.png" alt=""><h1>訂單後台</h1>
+  <label class="f">密碼<input class="in" type="password" id="pw" autocomplete="current-password" required></label>
+  <label class="rem"><input type="checkbox" id="rem">在這台裝置記住我</label>
+  <button class="main-btn" id="go">登入</button><p class="err" id="lerr" role="alert" style="margin-top:10px"></p>
+</form>
+<div class="wrap" id="app" hidden>
+  <header><a class="brand" href="admin.html"><img src="assets/logo.png" alt=""><span><b>Q寶 Sweet</b><small>訂單後台</small></span></a>
+    <div class="acts"><small id="upd" style="color:var(--soft)"></small><button class="pill" id="ref">重新整理</button><button class="pill" id="csv">下載 CSV</button><button class="pill" id="out">登出</button></div></header>
+  <section class="board"><header><h2>要準備的甜點</h2><div class="tabs" id="scope"></div></header>
+    <div class="make" id="make"></div><div class="scroll" id="days" tabindex="0" aria-label="每日數量"></div></section>
+  <div class="facts" id="facts"></div>
+  <div class="ohead"><h2>訂單</h2><input class="in" type="search" id="q" placeholder="找姓名、電話、訂單編號" aria-label="搜尋訂單"></div>
+  <div class="tabs" id="filter"></div><div id="dayf" style="margin-top:10px"></div>
+  <div class="list" id="list"></div>
+</div>
+<button id="up" aria-label="回到頂端">↑</button><div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script><script src="api.js"></script>
+<script>
+const P = QCONFIG.PRODUCTS, { money, esc, dateText, today } = QAPI, $ = id => document.getElementById(id), K = 'qbao_admin';
+const ST = ['新訂單', '製作中', '待取貨', '已完成', '已取消'], demo = QAPI.mode === 'demo';
+let pw = sessionStorage[K] || localStorage[K] || '', orders = [], scope = '未完成', filter = '未完成', day = '', busy = 0;
+const open = o => o.status !== '已完成' && o.status !== '已取消';
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('on'), 2600); };
+const inScope = o => scope === '未完成' ? open(o) : o.status !== '已取消' && (scope === '全部' || o.date.slice(0, 7) === today().slice(0, 7));
+const sum = (a, f) => a.reduce((s, x) => s + f(x), 0), pcs = o => sum(P, p => o.items[p.id] || 0);
+const tabs = (el, arr, cur, fn) => { el.innerHTML = arr.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); draw(); } }; };
+
+function draw() {
+  tabs($('scope'), [['未完成', '未完成'], ['本月', '本月取貨'], ['全部', '全部']], scope, v => scope = v);
+  const a = orders.filter(inScope), dates = [...new Set(a.map(o => o.date))].sort();
+  $('make').innerHTML = P.map(p => `<div><img src="${p.img}" alt=""><span>${p.name}<b>${sum(a, o => o.items[p.id] || 0)}<small>個</small></b></span></div>`).join('');
+  $('days').innerHTML = dates.length ? `<table><thead><tr><th>取貨日期</th>${P.map(p => `<th>${p.name}</th>`).join('')}<th>訂單</th></tr></thead><tbody>${dates.map(d => { const x = a.filter(o => o.date === d);
+    return `<tr><td><button type="button" data-day="${esc(d)}">${esc(dateText(d))}</button></td>${P.map(p => `<td>${sum(x, o => o.items[p.id] || 0) || '–'}</td>`).join('')}<td>${x.length} 張</td></tr>`; }).join('')}</tbody>
+    <tfoot><tr><td>合計</td>${P.map(p => `<td>${sum(a, o => o.items[p.id] || 0)}</td>`).join('')}<td>${a.length} 張</td></tr></tfoot></table>` : '';
+  const ok = orders.filter(o => o.status !== '已取消'), un = ok.filter(o => !o.paid);
+  $('facts').innerHTML = `<span>${scope === '本月' ? '本月取貨' : scope}訂單金額<b>${money(sum(a, o => o.total))}</b></span><span>還沒收款<b>${money(sum(un, o => o.total))}</b>（${un.length} 張）</span>`;
+  const by = { 未完成: open, 未收款: o => o.status !== '已取消' && !o.paid, 全部: () => true }; ST.forEach(s => by[s] = o => o.status === s);
+  tabs($('filter'), ['未完成', ...ST, '未收款', '全部'].map(s => [s, `${s} ${orders.filter(by[s]).length}`]), filter, v => filter = v);
+  $('dayf').innerHTML = day ? `<button class="pill" id="cd">只看 ${esc(dateText(day))} 取貨　✕</button>` : ''; if (day) $('cd').onclick = () => { day = ''; draw(); };
+  const q = $('q').value.trim().toLowerCase(), qd = q.replace(/[\s-]/g, '');
+  const l = orders.filter(o => by[filter](o) && (!day || o.date === day) && (!q || [o.id, o.name, o.line].some(x => (x || '').toLowerCase().includes(q)) || (qd && (o.phone || '').includes(qd))));
+  if (filter === '未完成' || filter === '待取貨' || filter === '製作中') l.sort((x, y) => x.date.localeCompare(y.date));
+  $('list').innerHTML = l.map(o => `<article class="o ${open(o) ? '' : 'fin'}" data-id="${esc(o.id)}"><div class="h"><div><h3>${esc(o.name)}</h3><div class="id">${esc(o.id)}・${esc(o.created.slice(5))} 下單</div></div><div class="when">${esc(dateText(o.date))} ${esc(o.slot)}<small>${esc(o.method)}</small></div></div>
+    <ul>${P.filter(p => o.items[p.id]).map(p => `<li><span>${p.name}</span><b>× ${o.items[p.id]}</b></li>`).join('')}<li class="tot"><span>共 ${pcs(o)} 件</span><b>${money(o.total)}</b></li></ul>
+    <p>電話 <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a>${o.line ? '\nLINE ' + esc(o.line) : ''}${o.address ? '\n地址 ' + esc(o.address) : ''}${o.note ? '\n備註 ' + esc(o.note) : ''}</p>${/^失敗/.test(o.push || '') ? `<p class="warn">LINE 通知${esc(o.push)}</p>` : ''}
+    <div class="ctl"><select data-s="${esc(o.status)}" aria-label="${esc(o.name)}的訂單狀態">${ST.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select><button type="button" class="pay" aria-pressed="${!!o.paid}">${o.paid ? '✓ 已收款' : '未收款'}</button></div></article>`).join('');
+  if (!l.length) { $('list').innerHTML = `<div class="empty" style="grid-column:1/-1">${orders.length ? '沒有符合的訂單' : '還沒有訂單，客人送出後會出現在這裡'}${demo && !orders.length ? '<br><button class="pill" id="sample">放入範例訂單</button>' : ''}</div>`; if ($('sample')) $('sample').onclick = sample; }
+}
+$('q').oninput = draw;
+$('days').onclick = e => { const b = e.target.closest('[data-day]'); if (b) { day = b.dataset.day; filter = scope === '未完成' ? '未完成' : '全部'; draw(); document.querySelector('.ohead').scrollIntoView(); } };
+async function patch(id, p) {
+  const o = orders.find(x => x.id === id), old = { ...o }; Object.assign(o, p); draw(); busy++;
+  try { await QAPI.call('update', { password: pw, id, patch: p }); toast(p.status ? `${o.name}：${p.status}` : `${o.name}：${p.paid ? '已收款' : '改回未收款'}`); }
+  catch (e) { Object.assign(o, old); toast('沒有存成功：' + e.message); }
+  busy--; draw();
+}
+const idOf = e => e.target.closest('.o').dataset.id;
+$('list').addEventListener('change', e => { if (e.target.matches('select')) patch(idOf(e), { status: e.target.value }); });
+$('list').addEventListener('click', e => { if (e.target.matches('.pay')) patch(idOf(e), { paid: e.target.getAttribute('aria-pressed') !== 'true' }); });
+
+async function load(quiet) {
+  if (busy) return; if (!quiet) { $('ref').disabled = true; $('ref').textContent = '更新中…'; }
+  try {
+    const r = await QAPI.call('list', { password: pw }); if (busy) return;
+    const fresh = orders.length && r.orders.some(o => !orders.find(x => x.id === o.id)); orders = r.orders;
+    $('login').hidden = true; $('app').hidden = false;
+    $('upd').textContent = '更新於 ' + new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+    if (!document.activeElement?.matches('.o select')) draw(); if (fresh) toast('有新訂單！'); return true;
+  } catch (e) { if (e.code === 'auth') { logout(); $('lerr').textContent = e.message; } else if ($('app').hidden) { $('login').hidden = false; $('lerr').textContent = e.message; } else toast(e.message); }
+  finally { $('ref').disabled = false; $('ref').textContent = '重新整理'; }
+}
+function logout() { sessionStorage.removeItem(K); localStorage.removeItem(K); pw = ''; orders = []; $('list').innerHTML = $('days').innerHTML = ''; $('app').hidden = true; $('login').hidden = false; $('lerr').textContent = ''; }
+$('login').onsubmit = async e => { e.preventDefault(); pw = $('pw').value; $('lerr').textContent = ''; $('go').disabled = true; $('go').textContent = '登入中…';
+  if (await load()) { ($('rem').checked ? localStorage : sessionStorage)[K] = pw; $('pw').value = ''; } $('go').disabled = false; $('go').textContent = '登入'; };
+$('ref').onclick = () => load(); $('out').onclick = logout; $('out').hidden = demo;
+$('csv').onclick = () => {
+  const c = v => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const rows = [['訂單編號', '下單時間', '狀態', '收款', '取貨日期', '時段', '取貨方式', '姓名', '電話', 'LINE', '地址', ...P.map(p => p.name), '總金額', '備註'], ...orders.map(o => [o.id, o.created, o.status, o.paid ? '已收款' : '未收款', o.date, o.slot, o.method, o.name, o.phone, o.line, o.address, ...P.map(p => o.items[p.id] || 0), o.total, o.note])];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(c).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = `Q寶Sweet訂單_${today()}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+function sample() {
+  const mk = (n, name, d, it, status, paid, method = '面交／自取', x = {}) => ({ id: 'TEST-0' + n, created: today() + ' 10:0' + n, name, phone: '091200000' + n, line: '', address: '', note: '', slot: method === '冷凍宅配' ? '' : '下午', method, date: today(d), items: it, total: sum(P, p => p.price * (it[p.id] || 0)), status, paid, ...x });
+  QAPI.saveDemo([mk(1, '範例客人 A', 3, { pudding: 4, lemon: 2 }, '製作中', true), mk(2, '範例客人 B', 3, { blueberry: 6 }, '新訂單', false), mk(3, '範例客人 C', 5, { lemon: 6, blueberry: 6 }, '新訂單', false, '冷凍宅配', { address: '範例地址', note: '請下午送達' }), mk(4, '範例客人 D', 1, { pudding: 6 }, '待取貨', true)]); load();
+}
+$('up').onclick = () => scrollTo(0, 0); addEventListener('scroll', () => $('up').classList.toggle('on', scrollY > 500), { passive: true });
+$('demo').hidden = !demo; if (demo || pw) load(); else $('login').hidden = false;
+setInterval(() => { if (!$('app').hidden && !document.hidden) load(true); }, 60000);
+</script>
+</body>
+</html>
